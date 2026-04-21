@@ -1,0 +1,119 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+*{
+padding:0;
+margin: 0;
+box-sizing: border-box;
+
+ }
+ body {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  background: #05050F;
+  color: #FFFFFF
+}
+header h1{
+padding: 2rem;
+text-align:center;
+    font-size: 3.8rem !important; 
+    color: #FFEA80;                      
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(255, 190, 0, 0.6);   
+}
+header h2 {
+    font-size: 1.45rem !important;       /* reduzido conforme você pediu */
+    color: #FFFFFF;
+    opacity: 0.85;
+    max-width: 1000px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+main {
+    padding: 4rem 5% !important;   
+    gap: 4rem;                     
+}
+
+section {
+    margin-bottom: 3rem;
+}
+section h2,
+h2 {
+    font-size: 2.8rem !important;     /* aumentado */
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+    color: #FFBF00;
+}
+
+p, li {
+    font-size: 1.4rem !important;
+    line-height: 1.75;
+    opacity: 0.95;
+}
+nav {
+    padding: 0.5rem 0 !important;   
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+/* ====================== BORDER LIGHT FRAME ====================== */
+.border-frame {
+  position: fixed;
+  inset: 12px;                    /* distância da borda da tela */
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 9999;                  /* fica acima de tudo */
+  overflow: hidden;
+}
+
+.border-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    #FF4D00 35%,
+    #FF8C00 48%,
+    #FFBF00 62%,
+    #FFEA80 75%,
+    transparent 80%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderSpin 7s linear infinite;
+}
+
+/* Houdini Custom Property (obrigatório para a animação girar) */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderSpin {
+  to {
+    --angle: 360deg;
+  }
+}
+/* PARTICLES */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .particle {
+    position: absolute; width: 2px; height: 2px;
+    border-radius: 50%; background: var(--accent1);
+    opacity: 0; animation: particleFloat var(--dur) ease-in infinite;
+    animation-delay: var(--delay);
+    left: var(--x);
+  }
+  @keyframes particleFloat {
+    0% { opacity: 0; transform: translateY(100vh) scale(0); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-20px) scale(1.5); }
+  }
+  
